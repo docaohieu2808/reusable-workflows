@@ -1,19 +1,23 @@
-# Keeps every pinned action and the fixture's base image current. Pins stay SHAs; Dependabot moves them.
+# Monthly, one pull request per repository for all ecosystems (keeps Actions minutes and noise low).
 version: 2
+multi-ecosystem-groups:
+  all-dependencies:
+    schedule:
+      interval: monthly
 updates:
-  - package-ecosystem: github-actions
-    directories: ["/", "/actions/*"]
-    schedule:
-      interval: weekly
-    groups:
-      actions:
-        patterns: ["*"]
-  - package-ecosystem: docker
-    directory: /tests/fixtures/node
-    schedule:
-      interval: weekly
-    # Stay on the Node major the pipeline defaults to (the current LTS); moving to the next LTS is a decision,
-    # not a weekly bump.
-    ignore:
-      - dependency-name: node
-        update-types: ["version-update:semver-major"]
+- package-ecosystem: github-actions
+  directories:
+  - /
+  - /actions/*
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: docker
+  directory: /tests/fixtures/node
+  ignore:
+  - dependency-name: node
+    update-types:
+    - version-update:semver-major
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
